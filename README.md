@@ -1,2 +1,1 @@
-# giftstars
-# something that doesnt matter because i didnt spend money
+# something that does not matter because i did not spend money. 
