@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<title>Our Sky</title>
+
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  overflow: hidden;
+}
+
+svg {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* stars */
+
+.star {
+  fill: white;
+  transition: filter 0.3s ease;
+}
+
+/* brighter stars */
+.star.bright {
+  filter: drop-shadow(0 0 6px rgba(255,255,255,0.9));
+}
+
+/* hover glow */
+.star:hover {
+  filter: drop-shadow(0 0 6px white);
+}
+
+/* small polaroid */
+.polaroid {
+  position: fixed;
+  width: 140px;
+  padding: 8px 8px 18px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  transform: scale(0.8) rotate(-2deg);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  z-index: 10;
+}
+
+.polaroid img {
+  width: 100%;
+  display: block;
+  border-radius: 2px;
+}
+
+.polaroid.show {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.sky-text {
+  font-family: "Sacramento", cursive;
+  font-size: 70px;
+  color: rgba(255,255,255,0.95);
+  text-shadow:
+    0 0 6px rgba(255,255,255,0.45),
+    0 0 18px rgba(255,255,255,0.22);
+  position: fixed;
+  top: 8vh;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+@keyframes twinkle {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background: radial-gradient(
+      1200px 800px at 20% 10%,
+      rgba(255,255,255,0.04),
+      transparent 40%
+    ),
+    radial-gradient(
+      1000px 700px at 80% 30%,
+      rgba(255,255,255,0.03),
+      transparent 45%
+    ),
+    linear-gradient(
+      120deg,
+      #05060a,
+      #080b14,
+      #05060a
+    );
+
+  animation: skyDrift 50s ease-in-out infinite alternate;
+}
+@keyframes skyDrift {
+  0% {
+    background-position:
+      20% 10%,
+      80% 30%,
+      0% 50%;
+  }
+  100% {
+    background-position:
+      30% 15%,
+      70% 40%,
+      100% 50%;
+  }
+}
+
+.star.twinkle {
+  animation: twinkle linear infinite;
+  transform-origin: center;
+}
+</style>
+</head>
+
+<body>
+<audio id="bg-music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="sky-text">Under The Orion</div>
+
+<svg id="sky" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+  <radialGradient id="skyGlow" cx="50%" cy="40%" r="70%">
+    <stop offset="0%" stop-color="#0b0f1a"/>
+    <stop offset="100%" stop-color="#000000"/>
+  </radialGradient>
+</defs>
+
+<rect x="0" y="0" width="400" height="800" fill="url(#skyGlow)" />
+</svg>
+
+<script>
+
+const music = document.getElementById("bg-music");
+music.volume = 0.25; // soft
+
+let musicStarted = false;
+
+function startMusic() {
+  if (!musicStarted) {
+    music.play().catch(() => {});
+    musicStarted = true;
+  }
+}
+
+// start on first interaction
+document.addEventListener("click", startMusic);
+document.addEventListener("mousemove", startMusic, { once: true });
+
+
+const stars = [
+  { id: 1,  x: 120, y: 133, img: "Images/img1.jpeg" },
+  { id: 2,  x: 143, y: 150, img: "Images/img1.jpeg" },
+  { id: 3,  x: 353, y: 145, img: "Images/img1.jpeg" },
+  { id: 4,  x: 197, y: 191, img: "Images/img1.jpeg" },
+  { id: 5,  x: 200, y: 217, img: "Images/img1.jpeg" },
+  { id: 6,  x: 145, y: 278, img: "Images/img1.jpeg" },
+  { id: 7,  x: 59,  y: 304, img: "Images/img1.jpeg" },
+  { id: 8,  x: 113, y: 318, img: "Images/img23.jpeg" }, //the second one 
+  { id: 9,  x: 56,  y: 334, img: "Images/omg2.jpeg" },
+  { id: 10, x: 112, y: 338, img: "Images/img21.jpeg" },
+  { id: 11, x: 70,  y: 385, img: "Images/img20.jpeg" },
+  { id: 12, x: 109, y: 421, img: "Images/img3.jpeg" },
+  { id: 13, x: 82,  y: 462, img: "Images/img4.jpeg" },
+  { id: 14, x: 188, y: 344, img: "Images/img5.jpeg" },
+  { id: 15, x: 219, y: 372, img: "Images/img6.jpeg" },
+  { id: 16, x: 183, y: 386, img: "Images/img7.jpeg" },
+  { id: 17, x: 164, y: 389, img: "Images/img8.jpeg" },
+  { id: 18, x: 171, y: 415, img: "Images/img9.jpeg" },
+  { id: 19, x: 175, y: 441, img: "Images/img10.jpeg" },
+  { id: 20, x: 191, y: 438, img: "Images/img11.jpeg" },
+  { id: 21, x: 308, y: 317, img: "Images/img12.jpeg" },
+  { id: 23, x: 352, y: 373, img: "Images/img14.jpeg" },
+  { id: 24, x: 319, y: 377, img: "Images/img15.jpeg" },
+  { id: 25, x: 323, y: 413, img: "Images/img16.jpeg" },
+  { id: 26, x: 295, y: 446, img: "Images/img17.jpeg" },
+  { id: 27, x: 239, y: 441, img: "Images/img18.jpeg" },
+  { id: 28, x: 260, y: 450, img: "Images/img19.jpeg" },
+  { id: 29, x: 278, y: 476, img: "Images/img1.jpeg" },
+  { id: 31, x: 374, y: 616, img: "Images/img22.jpeg" },
+  { id: 32, x: 180, y: 627, img: "Images/img23.jpeg" },
+];
+const svg = document.getElementById("sky");
+
+ for (let i = 0; i < 60; i++) {
+    const dust = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "circle"
+    );
+    dust.setAttribute("cx", Math.random() * 400);
+    dust.setAttribute("cy", Math.random() * 800);
+    dust.setAttribute("r", Math.random() * 0.8 + 0.3);
+    dust.setAttribute("fill", "rgba(255,255,255,0.15)");
+    svg.appendChild(dust);
+  }
+
+stars.forEach(star => {
+
+  // create star
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  c.setAttribute("cx", star.x);
+  c.setAttribute("cy", star.y);
+  const r = Math.random() * 1.2 + 1.6;
+  c.setAttribute("r", r);
+if (r > 2.4) c.classList.add("bright");
+  c.classList.add("star");
+  if (Math.random() > 0.6) {
+  c.classList.add("twinkle");
+
+  const duration = Math.random() * 6 + 6; // 6–12s
+  const delay = Math.random() * 5;
+
+  c.style.animationDuration = `${duration}s`;
+  c.style.animationDelay = `${delay}s`;
+}
+  svg.appendChild(c);
+
+  // create polaroid
+  const p = document.createElement("div");
+  p.className = "polaroid";
+  p.innerHTML = `<img src="${star.img}" />`;
+  document.body.appendChild(p);
+
+  // hover logic
+  c.addEventListener("mouseenter", e => {
+    const r = e.target.getBoundingClientRect();
+    p.style.left = r.left + 12 + "px";
+    p.style.top = r.top - 12 + "px";
+    p.classList.add("show");
+  });
+
+  c.addEventListener("mouseleave", () => {
+    p.classList.remove("show");
+  });
+
+});
+</script>
+
+</body>
+</html>
